@@ -390,7 +390,7 @@ impl RepetitionTester {
             min_time: u64::MAX,
             total_time: 0,
             run_count: 0,
-            min_page_faults: 0,
+            min_page_faults: u64::MAX,
             max_page_faults: 0,
             total_page_faults: 0,
         }
