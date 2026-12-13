@@ -33,7 +33,7 @@ fn main() {
             // file closes here
         }
 
-        tester.print_stats("file read with reusing buffer");
+        tester.print_stats("file read with reusing buffer", file_len);
     } else {
         let mut tester = RepetitionTester::new(timeout_seconds);
 
@@ -50,7 +50,7 @@ fn main() {
             // file closes here
         }
 
-        tester.print_stats("file read with recreating buffer");
+        tester.print_stats("file read with recreating buffer", file_len);
     }
 
     let page_faults = perf_tools::get_page_faults();

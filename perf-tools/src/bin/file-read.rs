@@ -3,6 +3,7 @@ use std::io::Read;
 
 fn main() {
     let test_path = std::env::args().nth(1).expect("test file not provided");
+    let file_len = std::fs::metadata(&test_path).unwrap().len();
     let timeout_seconds = 5f64;
 
     {
@@ -14,7 +15,7 @@ fn main() {
             tester.end();
         }
 
-        tester.print_stats("std::fs::read");
+        tester.print_stats("std::fs::read", file_len);
     }
 
     {
@@ -30,7 +31,10 @@ fn main() {
             tester.end();
         }
 
-        tester.print_stats("<std::fs::File as Read>::read_to_end with declared buffer");
+        tester.print_stats(
+            "<std::fs::File as Read>::read_to_end with declared buffer",
+            file_len,
+        );
     }
 
     {
@@ -42,6 +46,6 @@ fn main() {
             tester.end();
         }
 
-        tester.print_stats("std::fs::read");
+        tester.print_stats("std::fs::read", file_len);
     }
 }

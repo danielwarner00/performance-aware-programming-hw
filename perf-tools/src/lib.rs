@@ -448,7 +448,8 @@ impl RepetitionTester {
         self.run_count += 1;
     }
 
-    pub fn print_stats(&self, name: &str) {
+    pub fn print_stats(&self, name: &str, bytes_processed: u64) {
+        // all time values are in ms
         let max_time = self.max_time as f64 / RDTSC_FREQUENCY * 1000f64;
         let min_time = self.min_time as f64 / RDTSC_FREQUENCY * 1000f64;
         let total_time = self.total_time as f64 / RDTSC_FREQUENCY * 1000f64;
@@ -457,11 +458,17 @@ impl RepetitionTester {
         let max_page_faults = self.max_page_faults;
         let min_page_faults = self.min_page_faults;
         let run_count = self.run_count;
+
+        let mb_procesed = bytes_processed as f64 / 1_000_000.0;
+        // all data rates values are in GB/s
+        let max_time_data_rate = mb_procesed / max_time;
+        let min_time_data_rate = mb_procesed / min_time;
+        let mean_time_data_rate = mb_procesed / mean_time;
         println!(
             "Completed repetition test {name} with {run_count} runs \
-                  \n    max time: {max_time:.3} ms\
-                  \n    min time: {min_time:.3} ms\
-                  \n    mean time: {mean_time:.3} ms\
+                  \n    max time: {max_time:.3} ms, {max_time_data_rate:.2} GB/s\
+                  \n    min time: {min_time:.3} ms, {min_time_data_rate:.2} GB/s\
+                  \n    mean time: {mean_time:.3} ms, {mean_time_data_rate:.2} GB/s\
                   \n    max page faults: {max_page_faults}\
                   \n    min page faults: {min_page_faults}\
                   \n    mean page faults: {mean_page_faults:.3}\
