@@ -1,8 +1,5 @@
 fn main() {
-    unsafe {
-        // disable huge pages
-        libc::prctl(libc::PR_SET_THP_DISABLE, 1, 0, 0, 0);
-    }
+    perf_tools::disable_huge_pages();
 
     const PAGES: usize = 4096;
     const PAGE_SIZE: usize = 4096;

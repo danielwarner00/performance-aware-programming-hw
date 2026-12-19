@@ -36,6 +36,18 @@ pub fn gettime(clockid: libc::clockid_t) -> Result<Duration, ()> {
     }
 }
 
+pub fn disable_huge_pages() {
+    unsafe {
+        libc::prctl(libc::PR_SET_THP_DISABLE, 1, 0, 0, 0);
+    }
+}
+
+pub fn enable_huge_pages() {
+    unsafe {
+        libc::prctl(libc::PR_SET_THP_DISABLE, 0, 0, 0, 0);
+    }
+}
+
 pub fn get_page_faults() -> u64 {
     let mut usage = std::mem::MaybeUninit::<libc::rusage>::uninit();
 

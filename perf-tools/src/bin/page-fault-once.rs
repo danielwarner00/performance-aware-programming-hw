@@ -3,13 +3,9 @@ use std::io::Read;
 const RESUSE_BUFFER: bool = false;
 
 fn main() {
-    /*
-    unsafe {
-        // try setting this to disable huge pages which makes the number of page faults more
-        // like expected
-        libc::prctl(libc::PR_SET_THP_DISABLE, 1, 0, 0, 0);
-    }
-    */
+    // try disabling huge pages which makes the number of page faults more
+    // like expected
+    // perf_tools::disable_huge_pages();
 
     let test_path = std::env::args().nth(1).expect("test file not provided");
 
