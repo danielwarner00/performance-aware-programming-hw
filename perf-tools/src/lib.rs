@@ -460,6 +460,10 @@ impl RepetitionTester {
         self.run_count += 1;
     }
 
+    pub fn get_min_time(&self) -> u64 {
+        self.min_time
+    }
+
     pub fn print_stats(&self, name: &str, bytes_processed: u64) {
         // all time values are in ms
         let max_time = self.max_time as f64 / RDTSC_FREQUENCY * 1000f64;
