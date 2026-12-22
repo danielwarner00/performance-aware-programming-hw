@@ -23,14 +23,14 @@ fn timespec_to_duration(timespec: libc::timespec) -> Duration {
     Duration::new(timespec.tv_sec as u64, timespec.tv_nsec as u32)
 }
 
-pub fn gettime(clockid: libc::clockid_t) -> Result<Duration, ()> {
+pub fn gettime(clockid: libc::clockid_t) -> Result<Duration, std::io::Error> {
     let mut timespec = Default::default();
     let result;
     unsafe {
         result = libc::clock_gettime(clockid, &mut timespec);
     }
     if result == -1 {
-        Err(())
+        Err(std::io::Error::last_os_error())
     } else {
         Ok(timespec_to_duration(timespec))
     }

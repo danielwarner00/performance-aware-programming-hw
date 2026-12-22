@@ -16,5 +16,5 @@ fn recurse(remaining: u32) -> u32 {
     }
 
     eprintln!("out");
-    return result;
+    result
 }

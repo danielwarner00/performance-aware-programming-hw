@@ -24,8 +24,8 @@ fn main() {
 
             let start_page_faults = perf_tools::get_page_faults();
             let bytes_to_touch = pages_to_touch * PAGE_SIZE;
-            for i in 0..bytes_to_touch {
-                memory[i] = i as u8;
+            for (i, byte) in memory.iter_mut().enumerate().take(bytes_to_touch) {
+                *byte = i as u8;
             }
             let end_page_faults = perf_tools::get_page_faults();
             assert!(end_page_faults >= start_page_faults);

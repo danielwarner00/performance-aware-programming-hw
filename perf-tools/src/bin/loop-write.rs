@@ -1,7 +1,7 @@
 fn write_loop(buffer: &mut [u8]) {
-    for i in 0..buffer.len() {
+    for (i, byte) in buffer.iter_mut().enumerate() {
         std::hint::black_box(());
-        buffer[i] = i as u8;
+        *byte = i as u8;
     }
 }
 

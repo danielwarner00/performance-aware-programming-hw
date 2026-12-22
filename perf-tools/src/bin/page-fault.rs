@@ -11,7 +11,7 @@ fn main() {
     let timeout_seconds = 5f64;
 
     let file_len = std::fs::metadata(&test_path).unwrap().len();
-    let pages = (file_len + 4096 - 1) / 4096;
+    let pages = file_len.div_ceil(4096);
     println!("testing with file length {file_len} which would be {pages} 4 KiB pages");
     let mut input_buffer = vec![0; file_len.try_into().unwrap()];
 

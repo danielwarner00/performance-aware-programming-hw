@@ -48,7 +48,7 @@ fn main() {
             }
         }
 
-        println!("");
+        println!();
         tester.print_stats("std::fs::read", file_len as u64);
     }
 }

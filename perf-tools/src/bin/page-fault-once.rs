@@ -10,8 +10,8 @@ fn main() {
     let test_path = std::env::args().nth(1).expect("test file not provided");
 
     let file_len = std::fs::metadata(&test_path).unwrap().len();
-    let pages = (file_len + 4096 - 1) / 4096;
-    let huge_pages = (file_len + (2 << 20) - 1) / (2 << 20);
+    let pages = file_len.div_ceil(4096);
+    let huge_pages = file_len.div_ceil(2 << 20);
     println!(
         "testing with file length {file_len} which would be {pages} 4 KiB pages or {huge_pages} 2 MiB pages"
     );
